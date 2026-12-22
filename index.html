@@ -1,399 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LineUp Voice — 24/7 AI Voice Receptionists for Medspas & Aesthetic Clinics.</title>
-<meta name="description" content="LineUp Voice provides 24/7 AI Human-Voice Receptionists for Medspas & Aesthetic Clinics. We answer instantly, handle customer questions, and book jobs directly into your calendar.">
-<meta name="theme-color" content="#07090F">
-<meta property="og:title" content="LineUp Voice — 24/7 AI Voice Receptionists for Medspas & Aesthetic Clinics.">
-<meta property="og:description" content="Stop losing jobs to a missed call. LineUp Voice answers instantly and books the job for you.">
-<meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a0a0a'/%3E%3Crect x='28' y='42' width='7' height='16' rx='3.5' fill='%232E6BFF'/%3E%3Crect x='42' y='30' width='7' height='40' rx='3.5' fill='%232E6BFF'/%3E%3Crect x='56' y='38' width='7' height='24' rx='3.5' fill='%232E6BFF'/%3E%3Crect x='70' y='44' width='7' height='12' rx='3.5' fill='%232E6BFF'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30+ spray foam estimates in 90 days</title>
+<meta name="description" content="Exclusive spray foam and attic insulation estimates for US contractors. Book a 30-minute area check.">
 <style>
-/* ═════════════════════════════════════════
-   TOKENS
-═════════════════════════════════════════ */
-:root{
-  --black:#0A0A0A;
-  --navy:#1B3A6B;
-  --blue:#2E6BFF;
-  --blue-light:#8FB8FF;
-  --white:#ffffff;
-  --mist:#F5F7FB;
-  --gray:#667085;
-  --void:#07090F;
-  --border:rgba(10,20,40,.1);
-  --border-dark:rgba(255,255,255,.08);
-  --green:#2ED47A;
-  --green-text:#1A8F52;
-  --red:#FF5C5C;
-  --font:'Poppins',sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);
-  --voice-exposure:500;
-  --voice-intensity:0.3;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{-webkit-text-size-adjust:100%;}
-body{
-  font-family:var(--font);
-  background:var(--void);
-  color:#fff;
-  overflow-x:hidden;
-  line-height:1.5;
-  -webkit-font-smoothing:antialiased;
-}
-a{text-decoration:none;color:inherit;}
-img,video{max-width:100%;display:block;}
-button{font-family:inherit;}
-section[id],header[id]{scroll-margin-top:90px;}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px;}
+:root{color-scheme:light;--bg:#eef4fa;--ink:#0a1b2e;--mute:#4c6075;--ice:#8ecbff;--heat:#ff6a1a;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--shade:rgba(20,60,100,.13)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#07121f;--ink:#eef6ff;--mute:#a7bbd0;--ice:#1f6fb8;--glass:rgba(40,65,95,.42);--edge:rgba(255,255,255,.14);--shade:rgba(0,0,0,.4)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 
-/* ═════════════════════════════════════════
-   CUSTOM CURSOR (fine pointers only)
-═════════════════════════════════════════ */
-#cur,#fol{display:none;}
-@media (pointer:fine){
-  body{cursor:none;}
-  #cur,#fol{display:block;}
-  #cur{width:9px;height:9px;background:var(--black);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:difference;transition:transform .08s;}
-  #fol{width:36px;height:36px;border:1.5px solid rgba(10,20,40,.22);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:width .3s,height .3s,background .3s,border-color .3s;}
-  #fol.hov{width:60px;height:60px;background:rgba(46,107,255,.08);border-color:var(--blue);}
-}
+/* liquid background: gradients only, so it stays smooth on iPhone */
+.bg{position:fixed;inset:-20%;z-index:-1;pointer-events:none}
+.bg i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;animation:drift 16s ease-in-out infinite alternate}
+.bg i:first-child{top:0;left:-10%;background:radial-gradient(closest-side,var(--ice),transparent)}
+.bg i:last-child{bottom:0;right:-15%;background:radial-gradient(closest-side,rgba(255,140,60,.38),transparent);animation-delay:-8s}
+@keyframes drift{to{transform:translate3d(12vw,9vh,0) scale(1.15)}}
 
-/* ═════════════════════════════════════════
-   LOADER
-═════════════════════════════════════════ */
-#loader{position:fixed;inset:0;background:var(--black);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;}
-.ld-word{font-weight:800;font-size:clamp(48px,9vw,92px);letter-spacing:-.02em;color:#fff;line-height:1;overflow:hidden;}
-.ld-word span{display:inline-block;transform:translateY(110%);opacity:0;}
-.ld-voice{
-  font-weight:700;font-size:clamp(20px,3vw,30px);letter-spacing:.02em;
-  opacity:0;transform:translateY(12px);transition:opacity .7s .7s ease,transform .7s .7s ease;
-  background:linear-gradient(120deg,#173876 0%,#2E6BFF 25%,#A9C8FF 50%,#2E6BFF 75%,#173876 100%);
-  background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  text-shadow:0 0 calc(var(--voice-exposure)*.02px) rgba(46,107,255,var(--voice-intensity));
-}
-.ld-voice.show{opacity:1;transform:translateY(0);animation:shine 4s linear infinite;}
-.ld-bar{width:180px;height:1.5px;background:rgba(255,255,255,.1);}
-.ld-fill{height:100%;background:var(--blue);width:0;box-shadow:0 0 12px rgba(46,107,255,.7);transition:width 1.1s var(--ease);}
+main{max-width:680px;margin:auto;padding:0 max(20px,env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),0 12px 32px var(--shade);border-radius:28px}
 
-/* ═════════════════════════════════════════
-   SHINE TEXT (reused for logo + accents)
-═════════════════════════════════════════ */
-@keyframes shine{from{background-position:220% center;}to{background-position:-220% center;}}
-.logo-voice{
-  background:linear-gradient(120deg,#173876 0%,#2E6BFF 25%,#A9C8FF 50%,#2E6BFF 75%,#173876 100%);
-  background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  animation:shine 6s linear infinite, glowPulse 3.2s ease-in-out infinite;
-  margin-left:2px;
-}
-@keyframes glowPulse{
-  0%,100%{
-    text-shadow:0 0 calc(var(--voice-exposure)*.016px) rgba(46,107,255,var(--voice-intensity));
-    filter:brightness(calc(1 + var(--voice-intensity)*.25));
-  }
-  50%{
-    text-shadow:0 0 calc(var(--voice-exposure)*.04px) rgba(46,107,255,calc(var(--voice-intensity)*1.6));
-    filter:brightness(calc(1 + var(--voice-intensity)*.55));
-  }
-}
+header{text-align:center;padding:calc(48px + env(safe-area-inset-top)) 0 8px}
+h1{font-weight:800;line-height:1;margin-bottom:26px}
+h1 span{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+h1 .num{width:fit-content;margin:auto;padding:.02em .1em;font-size:clamp(8rem,44vw,15rem);line-height:.92;letter-spacing:-.07em;background:linear-gradient(110deg,#ff2d55,#ff6a1a 25%,#ffa51f 50%,#ff6a1a 75%,#ff2d55);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop 1s cubic-bezier(.3,1.5,.4,1) both,flow 6s linear infinite}
+h1 .what,h1 .when{font-size:clamp(2.8rem,13.5vw,5.2rem);letter-spacing:-.05em}
+h1 .what{animation-delay:.12s}
+h1 .when{color:var(--mute);animation-delay:.22s}
+@keyframes rise{from{opacity:0;transform:translateY(28px);filter:blur(10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+@keyframes flow{to{background-position:200% 0}}
+.free{display:inline-block;padding:12px 20px;margin-bottom:24px;border-radius:99px;font-weight:650;line-height:1.35;text-wrap:balance}
 
-/* ═════════════════════════════════════════
-   REVEAL (GSAP-driven — this just sets a safe initial state)
-═════════════════════════════════════════ */
-.reveal{opacity:0;transform:translateY(26px);filter:blur(12px);}
-.word{display:inline-block;opacity:0;transform:translateY(20px);filter:blur(9px);will-change:transform,filter,opacity;}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:58px;padding:14px 22px;border-radius:99px;background:linear-gradient(180deg,#ff8a3d,var(--heat) 55%,#e95500);color:#1c0b00;font-weight:750;text-decoration:none;text-align:center;line-height:1.25;box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -3px 8px rgba(130,40,0,.3),0 10px 26px rgba(255,106,26,.4);transition:transform .45s cubic-bezier(.3,2.2,.4,1)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 4.5s ease-in-out infinite}
+.btn:active{transform:scale(.95)}
+@keyframes sheen{55%,100%{left:130%}}
+:focus-visible{outline:3px solid #2b8cff;outline-offset:3px}
+small{display:block;color:var(--mute);font-size:14px;margin-top:14px}
 
-/* ═════════════════════════════════════════
-   NAV
-═════════════════════════════════════════ */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:22px 56px;background:rgba(7,9,15,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.06);transition:padding .5s var(--ease),box-shadow .5s,background .5s;}
-nav.shrink{padding:13px 56px;box-shadow:0 10px 30px rgba(0,0,0,.35);background:rgba(7,9,15,.88);}
-.nav-logo{font-weight:800;font-size:20px;letter-spacing:-.01em;color:#fff;display:inline-flex;}
-.nav-cta{background:linear-gradient(135deg,#3576FF,#1B4FDB);color:#fff;padding:11px 24px;border-radius:100px;font-weight:600;font-size:13.5px;box-shadow:0 0 18px rgba(46,107,255,.35),0 0 36px rgba(46,107,255,.16);transition:box-shadow .4s var(--ease),transform .4s var(--ease);}
-.nav-cta:hover{box-shadow:0 0 26px rgba(46,107,255,.55),0 0 50px rgba(46,107,255,.28);transform:translateY(-2px);}
+section{padding-top:72px}
+h2{font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.12;letter-spacing:-.025em;margin-bottom:22px;text-align:center;text-wrap:balance}
+h3{font-size:1.08rem;line-height:1.3;margin-bottom:6px}
+.card{padding:22px;margin-bottom:14px}
+.card p{color:var(--mute)}
+ol{list-style:none;counter-reset:s}
+ol li{counter-increment:s}
+ol li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;margin-bottom:14px}
+.promise{border:2px solid var(--heat);text-align:center;margin-top:24px}
+.promise h3{font-size:1.4rem}
 
-/* ═════════════════════════════════════════
-   HERO + BOOKING (merged into one section)
-═════════════════════════════════════════ */
-.hero-booking{position:relative;overflow:hidden;text-align:center;padding:160px 56px 110px;background:var(--void);}
-.bg-glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;}
-.bg-glow-1{width:560px;height:560px;background:rgba(46,107,255,.16);top:-160px;right:-140px;}
-.bg-glow-2{width:420px;height:420px;background:rgba(46,107,255,.1);bottom:-160px;left:-160px;}
-.hb-content{position:relative;z-index:1;max-width:880px;margin:0 auto;}
-.hb-headline{font-weight:800;font-size:clamp(1.85rem,3.6vw + .9rem,3.3rem);letter-spacing:-.02em;line-height:1.28;color:#fff;}
-.hb-sub{position:relative;z-index:1;margin-top:26px;font-size:clamp(1.08rem,1vw + .78rem,1.4rem);font-weight:500;color:var(--blue-light);line-height:1.55;max-width:620px;margin-left:auto;margin-right:auto;}
-#hbCta{margin-top:44px;}
+#book h2{margin-bottom:10px}
+#book>p{text-align:center;color:var(--mute);margin-bottom:22px}
+.cal{padding:6px;overflow:hidden}
+#my-cal-inline-15min{width:100%;min-height:560px;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:22px}
+.alt{text-align:center}
+.alt a{color:inherit}
 
-/* ═════════════════════════════════════════
-   BUTTONS
-═════════════════════════════════════════ */
-.btn{display:inline-flex;align-items:center;gap:9px;padding:17px 38px;border-radius:100px;font-weight:600;font-size:15.5px;border:none;cursor:pointer;transition:all .45s var(--ease);}
-.btn-primary{background:linear-gradient(135deg,#3576FF,#1B4FDB);color:#fff;box-shadow:0 0 0 0 rgba(46,107,255,.4);}
-.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 24px 55px rgba(46,107,255,.3),0 0 0 10px rgba(46,107,255,.06);}
+details{padding:0 22px;margin-bottom:12px}
+summary{list-style:none;cursor:pointer;font-weight:650;padding:19px 34px 19px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:50%;translate:0 -50%;font-size:26px;font-weight:400;transition:rotate .35s cubic-bezier(.3,2,.4,1)}
+details[open] summary::after{rotate:45deg}
+details p{color:var(--mute);padding-bottom:20px;animation:pour .4s ease}
+@keyframes pour{from{opacity:0;transform:translateY(-8px)}}
+.end{padding-top:48px}
 
-/* ═════════════════════════════════════════
-   BOOKING CARD (Cal.com)
-═════════════════════════════════════════ */
-.cal-container{position:relative;z-index:1;max-width:1000px;margin:52px auto 0;border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 100px rgba(0,0,0,.45),0 0 60px rgba(46,107,255,.1);min-height:680px;padding:6px;scroll-margin-top:90px;}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:440px;margin:auto;padding:7px;border-radius:99px;z-index:5;transition:transform .6s cubic-bezier(.3,1.4,.4,1),opacity .3s}
+.dock.off{transform:translateY(160%);opacity:0;pointer-events:none}
 
-/* ═════════════════════════════════════════
-   FOOTER
-═════════════════════════════════════════ */
-footer{background:#050609;border-top:1px solid var(--border-dark);padding:70px 56px 0;position:relative;overflow:hidden;}
-footer::before{content:'';position:absolute;top:-15%;left:50%;transform:translateX(-50%);width:640px;height:260px;background:radial-gradient(ellipse,rgba(46,107,255,.13),transparent 70%);filter:blur(30px);pointer-events:none;}
-.ft{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:52px;position:relative;z-index:1;flex-wrap:wrap;gap:40px;}
-.ft-logo{font-weight:800;font-size:22px;color:#fff;display:inline-flex;}
-.ft-sub{font-size:13.5px;font-weight:300;color:rgba(255,255,255,.4);margin-top:12px;max-width:260px;line-height:1.7;}
-.ft-socials{display:flex;gap:10px;margin-top:20px;}
-.ft-socials a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;color:#fff;transition:all .3s ease;}
-.ft-socials a:hover{background:var(--blue);border-color:var(--blue);box-shadow:0 0 20px rgba(46,107,255,.5);transform:translateY(-3px);}
-.ft-socials svg{width:16px;height:16px;}
-.ft-links{display:flex;gap:56px;flex-wrap:wrap;}
-.ft-col h4{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:16px;}
-.ft-col a{display:block;font-size:13.5px;font-weight:300;color:rgba(255,255,255,.6);text-decoration:none;margin-bottom:11px;transition:color .2s;}
-.ft-col a:hover{color:var(--blue-light);}
-.ft-bot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-dark);padding:26px 0;position:relative;z-index:1;flex-wrap:wrap;gap:10px;}
-.ft-copy{font-size:12px;font-weight:300;color:rgba(255,255,255,.28);}
-.ft-wm{font-weight:800;letter-spacing:-.03em;font-size:clamp(48px,11vw,150px);color:rgba(255,255,255,.035);text-align:center;line-height:1;user-select:none;padding:10px 0 6px;position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.ft-wm .logo-voice{-webkit-text-fill-color:rgba(143,184,255,.05);background:none;animation:none;text-shadow:none;filter:none;}
-
-/* ═════════════════════════════════════════
-   RESPONSIVE
-═════════════════════════════════════════ */
-@media(max-width:768px){
-  nav{padding:16px 20px;}
-  nav.shrink{padding:12px 20px;}
-  .nav-logo{font-size:18px;}
-  .nav-cta{padding:9px 18px;font-size:12.5px;}
-  .hero-booking{padding:130px 20px 80px;}
-  footer{padding:56px 22px 0;}
-  .ft{flex-direction:column;}
-  .ft-links{gap:36px;}
-}
-
-/* ═════════════════════════════════════════
-   REDUCED MOTION
-═════════════════════════════════════════ */
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
-}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+<main>
 
-<!-- CURSOR -->
-<div id="cur"></div>
-<div id="fol"></div>
+<header id="top">
+  <h1><span class="num">30+</span> <span class="what">spray foam<br>estimates</span> <span class="when">in 90 days.</span></h1>
+  <p class="free glass">Or we work free until you get them.</p>
+  <a class="btn" href="#book">Book my 30-min call</a>
+  <small>For US contractors. Only 1 per 30-mile area.</small>
+</header>
 
-<!-- LOADER -->
-<div id="loader">
-  <div class="ld-word" id="ldword">
-    <span>L</span><span>I</span><span>N</span><span>E</span><span>U</span><span>P</span>
-  </div>
-  <div class="ld-voice" id="ldvoice">VOICE</div>
-  <div class="ld-bar"><div class="ld-fill" id="ldf"></div></div>
-</div>
+<section>
+  <h2>How it works</h2>
+  <ol>
+    <li class="card glass"><h3>Local ads</h3><p>Exclusive leads from homeowners in your area.</p></li>
+    <li class="card glass"><h3>24/7 AI assistant</h3><p>Replies in under 60 seconds and books serious estimates.</p></li>
+    <li class="card glass"><h3>Quote follow-up</h3><p>Automatic check-in texts for 14 days.</p></li>
+  </ol>
+  <div class="card glass"><h3>Also included</h3><p>Old quote revival, a 30-mile area lock and a Google review booster.</p></div>
+  <div class="card glass promise"><h3>The 30-estimate guarantee</h3><p>30 exclusive, pre-qualified estimates in 90 days, or we keep running your ads, funnel and AI assistant free until we hit 30.</p></div>
+</section>
 
-<!-- NAV -->
-<nav id="nav">
-  <a href="#top" class="nav-logo">LineUp<span class="logo-voice">Voice</span></a>
-  <a href="#calendar" class="nav-cta">Book a Call</a>
-</nav>
-
-<!-- ══════════════════════════════════════
-     HERO + BOOKING
-══════════════════════════════════════ -->
-<section class="hero-booking" id="top">
-  <div class="bg-glow bg-glow-1"></div>
-  <div class="bg-glow bg-glow-2"></div>
-
-  <div class="hb-content">
-    <h1 class="hb-headline" id="hbHeadline">
-      <span class="word">Whether</span> <span class="word">you're</span> <span class="word">missing</span> <span class="word">calls,</span> <span class="word">not</span> <span class="word">getting</span> <span class="word">enough</span> <span class="word">calls,</span> <span class="word">or</span> <span class="word">letting</span> <span class="word">old</span> <span class="word">customers</span> <span class="word">go</span> <span class="word">cold</span> <span class="word">—</span> <span class="word">you're</span> <span class="word">leaving</span> <span class="word">money</span> <span class="word">on</span> <span class="word">the</span> <span class="word">table.</span>
-    </h1>
-
-    <p class="hb-sub reveal" id="hbSub">Book a call and increase your revenue by <span class="logo-voice">2-3x</span>.</p>
-<!-- Cal element-click embed code begins -->
+<section id="book">
+  <h2>See if your 30-mile area is still open</h2>
+  <p>Pick a 30-minute slot.</p>
+  <div class="cal glass">
+<!-- Cal inline embed code begins -->
+<div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-15min"></div>
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-Cal("init", "ai-solution-consulting", {origin:"https://app.cal.com"});
+Cal("init", "15min", {origin:"https://app.cal.com"});
 Cal.config = Cal.config || {};
 Cal.config.forwardQueryParams = true;
 
-  
-  // Important: Please add the following attributes to the element that should trigger the calendar to open upon clicking.
-  // `data-cal-link="prashant-pandey-utackz/ai-solution-consulting"`
-  // data-cal-namespace="ai-solution-consulting"
-  // `data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'`
+  Cal.ns["15min"]("inline", {
+    elementOrSelector:"#my-cal-inline-15min",
+    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+    calLink: "sprayfoam-30min/15min",
+  });
 
-  Cal.ns["ai-solution-consulting"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
-  </script>
-  <!-- Cal element-click embed code ends -->
-    <a href="#calendar" class="btn btn-primary reveal" id="hbCta">Book a Call</a>
+  Cal.ns["15min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+</script>
+<!-- Cal inline embed code ends -->
   </div>
-
-  <div class="cal-container reveal" id="calendar">
-    <div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-ai-solution-consulting"></div>
-    <script type="text/javascript">
-      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-      Cal("init", "ai-solution-consulting", {origin:"https://app.cal.com"});
-      Cal.config = Cal.config || {};
-      Cal.config.forwardQueryParams = true;
-
-      Cal.ns["ai-solution-consulting"]("inline", {
-        elementOrSelector:"#my-cal-inline-ai-solution-consulting",
-        config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
-        calLink: "prashant-pandey-utackz/ai-solution-consulting",
-      });
-
-      Cal.ns["ai-solution-consulting"]("ui", {
-        "cssVarsPerTheme": {"light": {"cal-brand": "#2E6BFF"}},
-        "hideEventTypeDetails": false,
-        "layout": "month_view"
-      });
-    </script>
-  </div>
+  <small class="alt">Calendar not loading? <a href="https://cal.com/sprayfoam-30min/15min">Open the booking page</a></small>
 </section>
 
-<!-- ══════════════════════════════════════
-     FOOTER
-══════════════════════════════════════ -->
-<footer>
-  <div class="ft">
-    <div class="reveal">
-      <a href="#top" class="ft-logo">LineUp<span class="logo-voice">Voice</span></a>
-      <p class="ft-sub">AI voice receptionists for contractors who can't afford to miss a call.</p>
-      <div class="ft-socials">
-        <a href="https://instagram.com/lineupvoice" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="https://x.com/lineupvoice" target="_blank" rel="noopener" aria-label="X (Twitter)">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.9l-5.4-6.9L4.4 22H1.3l7.7-8.8L1 2h7l4.9 6.3L18.9 2Zm-1.2 18h1.9L7.4 4H5.4l12.3 16Z"/></svg>
-        </a>
-      </div>
-    </div>
-    <div class="ft-links reveal">
-      <div class="ft-col">
-        <h4>Site</h4>
-        <a href="#top">Home</a>
-        <a href="#calendar">Book a Call</a>
-      </div>
-      <div class="ft-col">
-        <h4>Contact</h4>
-        <a href="mailto:hello@lineupvoice.com">hello@lineupvoice.com</a>
-        <a href="https://lineupvoice.com" target="_blank" rel="noopener">lineupvoice.com</a>
-      </div>
-    </div>
-  </div>
-  <div class="ft-wm">LineUp<span class="logo-voice">Voice</span></div>
-  <div class="ft-bot">
-    <span class="ft-copy">© 2026 LineUp Voice. All rights reserved.</span>
-    <span class="ft-copy">Built for Medspas & Aesthetic Clinics who don't have time for voicemail.</span>
-  </div>
-</footer>
+<section>
+  <h2>Quick questions</h2>
+  <details class="glass"><summary>Are these leads shared?</summary><p>No. Every lead comes from your own local ads and goes only to your phone and calendar.</p></details>
+  <details class="glass"><summary>How much does the 90-day sprint cost?</summary><p>One flat fee of $3,000 for 90 days with no monthly retainer, plus your own ad budget of $1,000 a month, paid directly to Facebook or Google.</p></details>
+  <details class="glass"><summary>How much work is this for me?</summary><p>Very little. We build the ads, filter page and AI assistant in 7 days. You show up to estimates and spray foam.</p></details>
+  <div class="end"><a class="btn" href="#book">Check if my area is open</a></div>
+</section>
+</main>
 
-<!-- ══════════════════════════════════════
-     GSAP
-══════════════════════════════════════ -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<nav class="dock glass off" id="dock"><a class="btn" href="#book">Book my 30-min call</a></nav>
 
 <script>
 (function(){
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var gsapReady = typeof gsap !== 'undefined';
-
-  /* ---------- CURSOR (fine pointers only) ---------- */
-  if (window.matchMedia('(pointer:fine)').matches) {
-    var cur = document.getElementById('cur'), fol = document.getElementById('fol');
-    var mx=0,my=0,fx=0,fy=0;
-    document.addEventListener('mousemove', function(e){
-      mx=e.clientX; my=e.clientY;
-      cur.style.transform = 'translate('+(mx-4.5)+'px,'+(my-4.5)+'px)';
-    });
-    (function animF(){
-      fx += (mx-fx-18)*.12; fy += (my-fy-18)*.12;
-      fol.style.transform = 'translate('+fx+'px,'+fy+'px)';
-      requestAnimationFrame(animF);
-    })();
-    document.querySelectorAll('a,button').forEach(function(el){
-      el.addEventListener('mouseenter', function(){ fol.classList.add('hov'); });
-      el.addEventListener('mouseleave', function(){ fol.classList.remove('hov'); });
-    });
-  }
-
-  /* ---------- LOADER ---------- */
-  window.addEventListener('load', function(){
-    var spans = document.querySelectorAll('.ld-word span');
-    spans.forEach(function(s,i){
-      setTimeout(function(){
-        s.style.transition = 'transform .7s cubic-bezier(.16,1,.3,1),opacity .7s';
-        s.style.transform = 'translateY(0)'; s.style.opacity = '1';
-      }, i*75);
-    });
-    setTimeout(function(){ document.getElementById('ldvoice').classList.add('show'); }, 560);
-    document.getElementById('ldf').style.width = '100%';
-
-    setTimeout(function(){
-      var loader = document.getElementById('loader');
-      loader.style.transition = 'opacity .8s ease, transform .8s ease';
-      loader.style.opacity = '0'; loader.style.transform = 'translateY(-24px)';
-      setTimeout(function(){
-        loader.style.display = 'none';
-        runHeroIntro();
-      }, 800);
-    }, 1750);
+  var dock=document.getElementById('dock'),seen={top:true,book:false};
+  if(!('IntersectionObserver' in window)){dock.classList.remove('off');return}
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(e){seen[e.target.id]=e.isIntersecting});
+    dock.classList.toggle('off',seen.top||seen.book);
   });
-
-  if (!gsapReady) {
-    document.querySelectorAll('.reveal,.word').forEach(function(el){
-      el.style.opacity=1; el.style.transform='none'; el.style.filter='none';
-    });
-    return;
-  }
-
-  gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
-  gsap.set('.reveal, .word', {opacity:0, y:26, filter:'blur(12px)'});
-
-  /* ---------- NAV shrink on scroll ---------- */
-  ScrollTrigger.create({ start:'top -80', end:99999, toggleClass:{className:'shrink', targets:'#nav'} });
-
-  /* ---------- Smooth anchor scroll ---------- */
-  document.querySelectorAll('a[href^="#"]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      var id = this.getAttribute('href');
-      if (id.length > 1 && document.querySelector(id)) {
-        e.preventDefault();
-        gsap.to(window, { duration: reduceMotion?0.1:1.2, scrollTo:{y:id, offsetY:80}, ease:'power2.inOut' });
-      }
-    });
-  });
-
-  /* ---------- Hero intro (runs after loader) ---------- */
-  function runHeroIntro(){
-    if (typeof gsap === 'undefined') return;
-    var tl = gsap.timeline({defaults:{ease:'power3.out'}});
-    tl.to('#hbHeadline .word', {opacity:1,y:0,filter:'blur(0px)',duration:.85,stagger:.035})
-      .to('#hbSub', {opacity:1,y:0,filter:'blur(0px)',duration:.8}, '-=.5')
-      .to('#hbCta', {opacity:1,y:0,filter:'blur(0px)',duration:.7}, '-=.45')
-      .to('#calendar', {opacity:1,y:0,filter:'blur(0px)',duration:.9}, '-=.35');
-
-    document.querySelectorAll('footer .reveal').forEach(function(el){
-      gsap.to(el, { opacity:1,y:0,filter:'blur(0px)',duration:1,ease:'power3.out', scrollTrigger:{trigger:el, start:'top 90%'} });
-    });
-
-    if (reduceMotion) {
-      gsap.set('.reveal,.word', {opacity:1,y:0,filter:'blur(0px)'});
-    }
-  }
+  io.observe(document.getElementById('top'));
+  io.observe(document.getElementById('book'));
 })();
 </script>
-
 </body>
 </html>
