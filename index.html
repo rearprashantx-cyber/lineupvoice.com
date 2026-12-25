@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>30+ spray foam estimates in 90 days</title>
 <meta name="description" content="Exclusive spray foam and attic insulation estimates for US contractors. Book a 30-minute area check.">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <style>
 :root{color-scheme:light;--bg:#eef4fa;--ink:#0a1b2e;--mute:#4c6075;--ice:#8ecbff;--heat:#ff6a1a;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--shade:rgba(20,60,100,.13)}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#07121f;--ink:#eef6ff;--mute:#a7bbd0;--ice:#1f6fb8;--glass:rgba(40,65,95,.42);--edge:rgba(255,255,255,.14);--shade:rgba(0,0,0,.4)}}
@@ -46,7 +48,8 @@ small{display:block;color:var(--mute);font-size:14px;margin-top:14px}
 section{padding-top:72px}
 h2{font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.12;letter-spacing:-.025em;margin-bottom:22px;text-align:center;text-wrap:balance}
 h3{font-size:1.08rem;line-height:1.3;margin-bottom:6px}
-.card{padding:22px;margin-bottom:14px}
+.card{padding:22px;margin-bottom:14px;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 var(--edge),0 18px 40px var(--shade)}}
 .card p{color:var(--mute)}
 ol{list-style:none;counter-reset:s}
 ol li{counter-increment:s}
@@ -72,6 +75,8 @@ details p{color:var(--mute);padding-bottom:20px;animation:pour .4s ease}
 
 .dock{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:440px;margin:auto;padding:7px;border-radius:99px;z-index:5;transition:transform .6s cubic-bezier(.3,1.4,.4,1),opacity .3s}
 .dock.off{transform:translateY(160%);opacity:0;pointer-events:none}
+.snd{position:fixed;top:calc(12px + env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:10;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);font-size:17px;border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 var(--edge),0 6px 18px var(--shade)}
+.snd:active{transform:scale(.92)}
 
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -79,6 +84,7 @@ details p{color:var(--mute);padding-bottom:20px;animation:pour .4s ease}
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i></div>
 <canvas id="work-bg" aria-hidden="true"></canvas>
+<button class="snd" id="snd-btn" type="button" aria-label="Play sound">🔊</button>
 <main>
 
 <header id="top">
@@ -446,85 +452,217 @@ Cal.config.forwardQueryParams = true;
   requestAnimationFrame(frame);
 })();
 
-/* Opening sound effect (Web Audio API, iOS Safari autoplay-safe) */
+/* Opening sound effect (Web Audio API, iOS Safari & Chrome autoplay-safe) */
 (function(){
-  var played=false;
+  var played=false,ctx=null;
   var AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
+  var btn=document.getElementById('snd-btn');
+  if(!AudioCtx){if(btn)btn.style.display='none';return;}
 
-  function playOpenSound(ctx){
-    if(played)return;
+  function ensureCtx(){
+    if(!ctx)ctx=new AudioCtx();
+    if(ctx.state==='suspended'){try{ctx.resume();}catch(e){}}
+    return ctx;
+  }
+
+  function playOpenSound(force){
+    if(played&&!force)return;
+    var c=ensureCtx();
+    if(!force&&c.state!=='running')return;
     played=true;
-    var now=ctx.currentTime;
 
-    // 1. Subtle pressurized spray-air whoosh
-    var bufferSize=Math.floor(ctx.sampleRate*0.45);
-    var noiseBuffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate);
+    var now=c.currentTime;
+
+    // 1. Pressurized spray-air whoosh
+    var bufferSize=Math.floor(c.sampleRate*0.5);
+    var noiseBuffer=c.createBuffer(1,bufferSize,c.sampleRate);
     var output=noiseBuffer.getChannelData(0);
     for(var i=0;i<bufferSize;i++)output[i]=Math.random()*2-1;
 
-    var whiteNoise=ctx.createBufferSource();
+    var whiteNoise=c.createBufferSource();
     whiteNoise.buffer=noiseBuffer;
-    var filter=ctx.createBiquadFilter();
+    var filter=c.createBiquadFilter();
     filter.type='bandpass';
-    filter.frequency.setValueAtTime(1400,now);
-    filter.frequency.exponentialRampToValueAtTime(650,now+0.42);
-    filter.Q.value=1.4;
+    filter.frequency.setValueAtTime(1600,now);
+    filter.frequency.exponentialRampToValueAtTime(600,now+0.46);
+    filter.Q.value=1.2;
 
-    var noiseGain=ctx.createGain();
+    var noiseGain=c.createGain();
     noiseGain.gain.setValueAtTime(0.001,now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.06,now+0.07);
-    noiseGain.gain.exponentialRampToValueAtTime(0.0001,now+0.44);
+    noiseGain.gain.exponentialRampToValueAtTime(0.18,now+0.06);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001,now+0.48);
 
     whiteNoise.connect(filter);
     filter.connect(noiseGain);
-    noiseGain.connect(ctx.destination);
+    noiseGain.connect(c.destination);
     whiteNoise.start(now);
-    whiteNoise.stop(now+0.45);
+    whiteNoise.stop(now+0.5);
 
-    // 2. Warm 3-note welcoming chime
+    // 2. Crisp 3-note welcoming chime
     var notes=[523.25,659.25,783.99];
     notes.forEach(function(freq,idx){
-      var osc=ctx.createOscillator();
-      var g=ctx.createGain();
-      var t=now+0.05+idx*0.09;
-      osc.type='sine';
+      var osc=c.createOscillator();
+      var g=c.createGain();
+      var t=now+0.04+idx*0.09;
+      osc.type='triangle';
       osc.frequency.setValueAtTime(freq,t);
       g.gain.setValueAtTime(0.0001,t);
-      g.gain.exponentialRampToValueAtTime(0.07,t+0.025);
-      g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+      g.gain.exponentialRampToValueAtTime(0.22,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.6);
       osc.connect(g);
-      g.connect(ctx.destination);
+      g.connect(c.destination);
       osc.start(t);
-      osc.stop(t+0.58);
+      osc.stop(t+0.62);
     });
   }
 
-  function tryStart(){
-    try{
-      var ctx=new AudioCtx();
-      if(ctx.state==='running'){
-        playOpenSound(ctx);
-      }else{
-        var unlock=function(){
-          ctx.resume().then(function(){playOpenSound(ctx);}).catch(function(){});
-          document.removeEventListener('touchstart',unlock);
-          document.removeEventListener('pointerdown',unlock);
-          document.removeEventListener('keydown',unlock);
-        };
-        document.addEventListener('touchstart',unlock,{once:true,passive:true});
-        document.addEventListener('pointerdown',unlock,{once:true,passive:true});
-        document.addEventListener('keydown',unlock,{once:true,passive:true});
-        ctx.resume().then(function(){
-          if(ctx.state==='running')playOpenSound(ctx);
-        }).catch(function(){});
-      }
-    }catch(e){}
+  function onGesture(){
+    var c=ensureCtx();
+    // Schedule synchronously inside gesture for iOS Safari, and also on resume
+    if(c.state==='running'){
+      playOpenSound(false);
+    }else{
+      c.resume().then(function(){playOpenSound(false);}).catch(function(){});
+    }
+    if(played){
+      document.removeEventListener('touchstart',onGesture);
+      document.removeEventListener('touchend',onGesture);
+      document.removeEventListener('pointerdown',onGesture);
+      document.removeEventListener('click',onGesture);
+      document.removeEventListener('keydown',onGesture);
+    }
   }
 
-  if(document.readyState==='complete'){tryStart();}
-  else{window.addEventListener('load',tryStart,{once:true});}
+  if(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var c=ensureCtx();
+      if(c.state==='running'){playOpenSound(true);}
+      else{c.resume().then(function(){playOpenSound(true);}).catch(function(){});}
+    });
+  }
+
+  document.addEventListener('touchstart',onGesture,{passive:true});
+  document.addEventListener('touchend',onGesture,{passive:true});
+  document.addEventListener('pointerdown',onGesture,{passive:true});
+  document.addEventListener('click',onGesture,{passive:true});
+  document.addEventListener('keydown',onGesture,{passive:true});
+
+  // Attempt immediate playback on browsers that permit it
+  window.addEventListener('load',function(){
+    try{
+      var c=ensureCtx();
+      if(c.state==='running')playOpenSound(false);
+    }catch(e){}
+  },{once:true});
 })();
+
+/* Premium Apple-style GSAP + ScrollTrigger text & scroll animations */
+window.addEventListener('load',function(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(typeof window.gsap==='undefined')return;
+  var gsap=window.gsap;
+  if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+
+  // Hero Apple-keynote entrance
+  var heroTl=gsap.timeline({defaults:{ease:'expo.out',duration:1.15}});
+  heroTl
+    .from('h1 .num',{scale:0.78,opacity:0,filter:'blur(14px)',duration:1.1,ease:'back.out(1.35)'})
+    .from('h1 .what',{y:38,opacity:0,filter:'blur(10px)'},'-=0.82')
+    .from('h1 .when',{y:32,opacity:0,filter:'blur(10px)'},'-=0.90')
+    .from('header .free',{y:22,opacity:0,scale:0.95,duration:0.9},'-=0.78')
+    .from('header .btn',{y:22,opacity:0,scale:0.94,duration:0.9},'-=0.74')
+    .from('header small',{y:14,opacity:0,duration:0.8},'-=0.72');
+
+  if(!window.ScrollTrigger)return;
+
+  // Subtle Apple-style hero parallax fade on scroll
+  gsap.to('header',{
+    y:-28,
+    opacity:0.35,
+    scale:0.97,
+    ease:'none',
+    scrollTrigger:{
+      trigger:'header',
+      start:'top top',
+      end:'bottom top',
+      scrub:true
+    }
+  });
+
+  // Section headings masked blur-to-sharp reveal
+  gsap.utils.toArray('section h2').forEach(function(h2){
+    gsap.from(h2,{
+      y:34,
+      opacity:0,
+      filter:'blur(8px)',
+      duration:1,
+      ease:'expo.out',
+      scrollTrigger:{trigger:h2,start:'top 88%',once:true}
+    });
+  });
+
+  // Staggered glass cards
+  gsap.from('ol .card',{
+    y:36,
+    opacity:0,
+    scale:0.96,
+    duration:0.95,
+    stagger:0.14,
+    ease:'power4.out',
+    scrollTrigger:{trigger:'ol',start:'top 85%',once:true}
+  });
+
+  gsap.utils.toArray('section > .card:not(.promise)').forEach(function(card){
+    gsap.from(card,{
+      y:30,
+      opacity:0,
+      scale:0.97,
+      duration:0.9,
+      ease:'power4.out',
+      scrollTrigger:{trigger:card,start:'top 88%',once:true}
+    });
+  });
+
+  gsap.from('.promise',{
+    y:34,
+    opacity:0,
+    scale:0.94,
+    duration:1,
+    ease:'back.out(1.25)',
+    scrollTrigger:{trigger:'.promise',start:'top 86%',once:true}
+  });
+
+  // Calendar card reveal
+  gsap.from('#book .cal',{
+    y:38,
+    opacity:0,
+    scale:0.97,
+    duration:1.05,
+    ease:'expo.out',
+    scrollTrigger:{trigger:'#book .cal',start:'top 86%',once:true}
+  });
+
+  // FAQ accordion stagger
+  gsap.from('details.glass',{
+    y:24,
+    opacity:0,
+    duration:0.85,
+    stagger:0.11,
+    ease:'power3.out',
+    scrollTrigger:{trigger:'details.glass',start:'top 88%',once:true}
+  });
+
+  // Final CTA reveal
+  gsap.from('.end .btn',{
+    y:24,
+    opacity:0,
+    scale:0.95,
+    duration:0.9,
+    ease:'back.out(1.3)',
+    scrollTrigger:{trigger:'.end',start:'top 90%',once:true}
+  });
+});
 </script>
 </body>
 </html>
