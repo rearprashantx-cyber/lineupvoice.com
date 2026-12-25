@@ -12,12 +12,14 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 
-/* liquid background: gradients only, so it stays smooth on iPhone */
-.bg{position:fixed;inset:-20%;z-index:-1;pointer-events:none}
+/* liquid background + animated spray foam contractor video canvas, smooth on iPhone */
+.bg{position:fixed;inset:-20%;z-index:-2;pointer-events:none}
 .bg i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;animation:drift 16s ease-in-out infinite alternate}
 .bg i:first-child{top:0;left:-10%;background:radial-gradient(closest-side,var(--ice),transparent)}
 .bg i:last-child{bottom:0;right:-15%;background:radial-gradient(closest-side,rgba(255,140,60,.38),transparent);animation-delay:-8s}
 @keyframes drift{to{transform:translate3d(12vw,9vh,0) scale(1.15)}}
+#work-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.42}
+@media (prefers-color-scheme:dark){#work-bg{opacity:.36}}
 
 main{max-width:680px;margin:auto;padding:0 max(20px,env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--edge),0 12px 32px var(--shade);border-radius:28px}
@@ -76,6 +78,7 @@ details p{color:var(--mute);padding-bottom:20px;animation:pour .4s ease}
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i></div>
+<canvas id="work-bg" aria-hidden="true"></canvas>
 <main>
 
 <header id="top">
@@ -142,6 +145,385 @@ Cal.config.forwardQueryParams = true;
   });
   io.observe(document.getElementById('top'));
   io.observe(document.getElementById('book'));
+})();
+
+/* Background spray foam contractors animation (iPhone-optimized canvas) */
+(function(){
+  var canvas=document.getElementById('work-bg');
+  if(!canvas||!canvas.getContext)return;
+  var ctx=canvas.getContext('2d');
+  var reduceMotion=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var darkQuery=window.matchMedia('(prefers-color-scheme:dark)');
+  var w=0,h=0,dpr=1,last=0,cycle=0;
+  var CYCLE_DURATION=16000;
+  var particles=[],dust=[];
+
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    w=window.innerWidth;
+    h=window.innerHeight;
+    canvas.width=Math.floor(w*dpr);
+    canvas.height=Math.floor(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+  window.addEventListener('resize',resize,{passive:true});
+
+  for(var i=0;i<26;i++){
+    dust.push({
+      x:Math.random(),
+      y:Math.random(),
+      r:1+Math.random()*2.2,
+      vx:(Math.random()-.5)*.00018,
+      vy:-.0001-Math.random()*.00025,
+      a:.2+Math.random()*.45
+    });
+  }
+
+  function spawnSpray(nx,ny,tx,ty){
+    for(var i=0;i<3;i++){
+      var spread=(Math.random()-.5)*.28;
+      var angle=Math.atan2(ty-ny,tx-nx)+spread;
+      var speed=3.5+Math.random()*4.2;
+      particles.push({
+        x:nx,y:ny,
+        vx:Math.cos(angle)*speed,
+        vy:Math.sin(angle)*speed,
+        r:2+Math.random()*4.5,
+        life:1
+      });
+    }
+    if(particles.length>90)particles.splice(0,particles.length-90);
+  }
+
+  function drawFoamBay(x,y,bw,bh,fillProgress,isDark){
+    if(fillProgress<=0)return;
+    var filledH=bh*Math.min(1,fillProgress);
+    var topY=y+bh-filledH;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x+2,topY,bw-4,filledH);
+    ctx.clip();
+
+    var grad=ctx.createLinearGradient(x,y,x+bw,y);
+    if(isDark){
+      grad.addColorStop(0,'rgba(215,205,185,0.68)');
+      grad.addColorStop(.5,'rgba(242,234,218,0.82)');
+      grad.addColorStop(1,'rgba(195,184,164,0.65)');
+    }else{
+      grad.addColorStop(0,'rgba(232,222,202,0.82)');
+      grad.addColorStop(.5,'rgba(255,251,242,0.94)');
+      grad.addColorStop(1,'rgba(220,208,186,0.8)');
+    }
+    ctx.fillStyle=grad;
+    ctx.fillRect(x,topY,bw,filledH);
+
+    // Expanding bubbly foam texture
+    var rows=Math.ceil(filledH/22);
+    for(var r=0;r<rows;r++){
+      var py=y+bh-r*22-10;
+      var wave=Math.sin(r*1.7+x*.05)*6;
+      ctx.fillStyle=isDark?'rgba(255,250,240,0.16)':'rgba(255,255,255,0.5)';
+      ctx.beginPath();
+      ctx.ellipse(x+bw*.35+wave,py,bw*.26,14,0,0,Math.PI*2);
+      ctx.ellipse(x+bw*.68-wave,py-5,bw*.24,13,0,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawContractor(cx,cy,scale,aimX,aimY,isDark,bob,hoseSag){
+    ctx.save();
+    ctx.translate(cx,cy+bob);
+    ctx.scale(scale,scale);
+
+    var suitMain=isDark?'#d7e2ee':'#ffffff';
+    var suitShade=isDark?'#9cb0c4':'#cfdbe6';
+    var gear=isDark?'#102030':'#1e2d3d';
+    var visor='#ff7b2e';
+
+    // Pressurized spray hose curving from bottom left
+    ctx.strokeStyle=gear;
+    ctx.lineWidth=7;
+    ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(-180,210);
+    ctx.quadraticCurveTo(-75,185+hoseSag,aimX*.35-cx*.05,aimY*.18-cy*.05);
+    ctx.stroke();
+
+    // Legs & torso (Tyvek coverall)
+    ctx.fillStyle=suitMain;
+    ctx.beginPath();
+    ctx.moveTo(-34,190);
+    ctx.lineTo(-26,55);
+    ctx.quadraticCurveTo(-30,-10,-16,-35);
+    ctx.lineTo(24,-35);
+    ctx.quadraticCurveTo(38,-10,34,55);
+    ctx.lineTo(40,190);
+    ctx.lineTo(10,190);
+    ctx.lineTo(4,90);
+    ctx.lineTo(-6,90);
+    ctx.lineTo(-10,190);
+    ctx.closePath();
+    ctx.fill();
+
+    // Suit shading
+    ctx.fillStyle=suitShade;
+    ctx.beginPath();
+    ctx.moveTo(-26,55);
+    ctx.lineTo(-10,55);
+    ctx.lineTo(-10,190);
+    ctx.lineTo(-34,190);
+    ctx.closePath();
+    ctx.fill();
+
+    // Hooded head + respirator
+    ctx.fillStyle=suitMain;
+    ctx.beginPath();
+    ctx.arc(6,-62,28,0,Math.PI*2);
+    ctx.fill();
+
+    // Safety goggles / visor
+    ctx.fillStyle=gear;
+    ctx.beginPath();
+    ctx.roundRect(8,-74,24,14,5);
+    ctx.fill();
+    ctx.fillStyle=visor;
+    ctx.globalAlpha=.85;
+    ctx.beginPath();
+    ctx.roundRect(12,-71,17,8,3);
+    ctx.fill();
+    ctx.globalAlpha=1;
+
+    // Respirator cartridge
+    ctx.fillStyle=gear;
+    ctx.beginPath();
+    ctx.arc(26,-52,9,0,Math.PI*2);
+    ctx.fill();
+
+    // Arm aiming spray gun toward (aimX, aimY)
+    var dx=(aimX-cx)/scale-16;
+    var dy=(aimY-cy)/scale+10;
+    var ang=Math.atan2(dy,dx);
+    ang=Math.max(-0.95,Math.min(0.65,ang));
+
+    ctx.save();
+    ctx.translate(16,-12);
+    ctx.rotate(ang);
+
+    // Sleeve
+    ctx.fillStyle=suitMain;
+    ctx.beginPath();
+    ctx.roundRect(-6,-11,64,22,10);
+    ctx.fill();
+
+    // Glove
+    ctx.fillStyle=gear;
+    ctx.beginPath();
+    ctx.roundRect(52,-9,18,18,6);
+    ctx.fill();
+
+    // Spray foam gun
+    ctx.fillStyle='#2b3a4a';
+    ctx.beginPath();
+    ctx.roundRect(62,-14,28,12,3);
+    ctx.fill();
+    ctx.fillStyle='#ff6a1a';
+    ctx.fillRect(88,-11,8,6);
+    ctx.restore();
+
+    // Return nozzle world coords
+    var nozzleLocalX=16+Math.cos(ang)*96;
+    var nozzleLocalY=-12+Math.sin(ang)*96;
+    ctx.restore();
+
+    return {
+      nx:cx+nozzleLocalX*scale,
+      ny:cy+bob+nozzleLocalY*scale
+    };
+  }
+
+  function frame(ts){
+    if(!last)last=ts;
+    var dt=Math.min(48,ts-last);
+    last=ts;
+    if(!reduceMotion)cycle=(cycle+dt)%CYCLE_DURATION;
+    else cycle=CYCLE_DURATION*0.45;
+
+    var progress=cycle/CYCLE_DURATION;
+    var isDark=darkQuery.matches;
+
+    ctx.clearRect(0,0,w,h);
+
+    // Attic / wall framing geometry
+    var bayCount=w<520?3:5;
+    var wallTop=h*0.10;
+    var wallBottom=h*0.88;
+    var wallH=wallBottom-wallTop;
+    var bayW=w/bayCount;
+
+    // Subtle attic rafter background
+    ctx.fillStyle=isDark?'rgba(10,22,36,0.55)':'rgba(210,225,240,0.45)';
+    ctx.fillRect(0,wallTop,w,wallH);
+
+    // Draw wooden studs & foam filling each bay sequentially
+    var activeBayFloat=progress*bayCount;
+    var activeBay=Math.floor(activeBayFloat);
+    var bayLocal=activeBayFloat-activeBay;
+
+    for(var b=0;b<bayCount;b++){
+      var bx=b*bayW;
+      var fill=b<activeBay?1:(b===activeBay?Math.min(1,bayLocal*1.15):0);
+      drawFoamBay(bx+6,wallTop+8,bayW-12,wallH-16,fill,isDark);
+
+      // Timber stud
+      ctx.fillStyle=isDark?'rgba(95,68,45,0.65)':'rgba(176,134,92,0.55)';
+      ctx.fillRect(bx-5,wallTop,10,wallH);
+    }
+    ctx.fillRect(w-5,wallTop,10,wallH);
+
+    // Top & bottom plates
+    ctx.fillStyle=isDark?'rgba(85,60,40,0.7)':'rgba(165,125,84,0.6)';
+    ctx.fillRect(0,wallTop-8,w,12);
+    ctx.fillRect(0,wallBottom-4,w,12);
+
+    // Target point on active bay
+    var targetX=(activeBay+0.5)*bayW+Math.sin(progress*Math.PI*16)*(bayW*0.26);
+    var targetY=wallBottom-16-(Math.min(1,bayLocal*1.15)*(wallH-32));
+
+    // Warm halogen worklight glow aimed at work zone
+    var lightGrad=ctx.createRadialGradient(targetX,targetY,10,targetX,targetY,Math.max(w,h)*0.45);
+    lightGrad.addColorStop(0,isDark?'rgba(255,180,95,0.22)':'rgba(255,220,160,0.34)');
+    lightGrad.addColorStop(1,'rgba(255,180,95,0)');
+    ctx.fillStyle=lightGrad;
+    ctx.fillRect(0,0,w,h);
+
+    // Contractor position (moves smoothly along the wall)
+    var scale=Math.max(0.65,Math.min(1.15,w/620));
+    var contractorX=Math.max(w*0.18,Math.min(w*0.82,targetX-w*0.14));
+    var contractorY=wallBottom-190*scale;
+    var bob=reduceMotion?0:Math.sin(progress*Math.PI*14)*4;
+    var hoseSag=reduceMotion?0:Math.sin(progress*Math.PI*6)*12;
+
+    var nozzle=drawContractor(contractorX,contractorY,scale,targetX,targetY,isDark,bob,hoseSag);
+
+    // Spray mist plume
+    if(!reduceMotion){
+      spawnSpray(nozzle.nx,nozzle.ny,targetX,targetY);
+    }
+    for(var p=particles.length-1;p>=0;p--){
+      var pt=particles[p];
+      pt.x+=pt.vx;
+      pt.y+=pt.vy;
+      pt.r+=0.22;
+      pt.life-=0.045;
+      if(pt.life<=0){particles.splice(p,1);continue}
+      ctx.fillStyle=isDark
+        ?'rgba(245,240,230,'+(pt.life*0.42)+')'
+        :'rgba(255,255,255,'+(pt.life*0.65)+')';
+      ctx.beginPath();
+      ctx.arc(pt.x,pt.y,pt.r,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    // Floating dust / overspray motes in worklight
+    for(var d=0;d<dust.length;d++){
+      var m=dust[d];
+      if(!reduceMotion){
+        m.x=(m.x+m.vx+1)%1;
+        m.y=(m.y+m.vy+1)%1;
+      }
+      ctx.fillStyle=isDark?'rgba(255,220,170,'+m.a+')':'rgba(255,255,255,'+m.a+')';
+      ctx.beginPath();
+      ctx.arc(m.x*w,m.y*h,m.r,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    if(!reduceMotion)requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+
+/* Opening sound effect (Web Audio API, iOS Safari autoplay-safe) */
+(function(){
+  var played=false;
+  var AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+
+  function playOpenSound(ctx){
+    if(played)return;
+    played=true;
+    var now=ctx.currentTime;
+
+    // 1. Subtle pressurized spray-air whoosh
+    var bufferSize=Math.floor(ctx.sampleRate*0.45);
+    var noiseBuffer=ctx.createBuffer(1,bufferSize,ctx.sampleRate);
+    var output=noiseBuffer.getChannelData(0);
+    for(var i=0;i<bufferSize;i++)output[i]=Math.random()*2-1;
+
+    var whiteNoise=ctx.createBufferSource();
+    whiteNoise.buffer=noiseBuffer;
+    var filter=ctx.createBiquadFilter();
+    filter.type='bandpass';
+    filter.frequency.setValueAtTime(1400,now);
+    filter.frequency.exponentialRampToValueAtTime(650,now+0.42);
+    filter.Q.value=1.4;
+
+    var noiseGain=ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.001,now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.06,now+0.07);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001,now+0.44);
+
+    whiteNoise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+    whiteNoise.start(now);
+    whiteNoise.stop(now+0.45);
+
+    // 2. Warm 3-note welcoming chime
+    var notes=[523.25,659.25,783.99];
+    notes.forEach(function(freq,idx){
+      var osc=ctx.createOscillator();
+      var g=ctx.createGain();
+      var t=now+0.05+idx*0.09;
+      osc.type='sine';
+      osc.frequency.setValueAtTime(freq,t);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.07,t+0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.55);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t+0.58);
+    });
+  }
+
+  function tryStart(){
+    try{
+      var ctx=new AudioCtx();
+      if(ctx.state==='running'){
+        playOpenSound(ctx);
+      }else{
+        var unlock=function(){
+          ctx.resume().then(function(){playOpenSound(ctx);}).catch(function(){});
+          document.removeEventListener('touchstart',unlock);
+          document.removeEventListener('pointerdown',unlock);
+          document.removeEventListener('keydown',unlock);
+        };
+        document.addEventListener('touchstart',unlock,{once:true,passive:true});
+        document.addEventListener('pointerdown',unlock,{once:true,passive:true});
+        document.addEventListener('keydown',unlock,{once:true,passive:true});
+        ctx.resume().then(function(){
+          if(ctx.state==='running')playOpenSound(ctx);
+        }).catch(function(){});
+      }
+    }catch(e){}
+  }
+
+  if(document.readyState==='complete'){tryStart();}
+  else{window.addEventListener('load',tryStart,{once:true});}
 })();
 </script>
 </body>
